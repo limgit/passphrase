@@ -1,0 +1,23 @@
+라이선스 / License: 저작자표시-동일조건변경허락 2.0 대한민국
+Creative Commons Attribution-ShareAlike 2.0 Korea (CC BY-SA 2.0 KR)
+
+전문 / Full text: https://creativecommons.org/licenses/by-sa/2.0/kr/
+
+이 저장소의 단어 목록(index.html에 포함된 목록과 이를 만드는 tools/ 아래의
+스크립트가 선별한 결과)은 다음 두 자료에서 선별하고 가공한 것이며,
+위 라이선스의 조건에 따라 공유합니다.
+
+저작자 표시 / Attribution
+
+  - 국립국어원, 「한국어기초사전」 (CC BY-SA 2.0 KR)
+  - 국립국어원, 「현대 국어 사용 빈도 조사」 (2002, 공공누리 제1유형;
+    고급 등급 단어의 순위를 매기는 데에만 사용)
+
+원본 자료에서 2~4음절 한글 명사를 골라 일부 단어를 제외하고 영문 자판
+변환 결과가 같은 단어를 정리했습니다. 원본 자료 자체는 이 저장소에 포함되어
+있지 않습니다.
+
+Word list derived from 한국어기초사전 (Korean Learners' Dictionary) and
+현대 국어 사용 빈도 조사 (2002) by the National Institute of Korean Language
+(국립국어원). Selected and modified; see tools/build_wordlist.py. Shared under
+CC BY-SA 2.0 KR.
