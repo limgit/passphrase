@@ -5,7 +5,8 @@
 입력됩니다(사과 → `tkrhk`). 생성된 패스프레이즈의 복잡도(비트)와 예상 해독
 시간을 색깔과 문구로 함께 보여줍니다.
 
-- 파일은 `index.html` 하나이며 외부 요청, 저장, 분석이 전혀 없습니다.
+- 페이지는 `index.html` 하나이며 외부 요청, 저장, 분석이 전혀 없습니다. `og.png`는
+  링크 미리보기 전용 이미지로, 페이지가 불러오지 않습니다.
 - 난수는 `crypto.getRandomValues`와 rejection sampling으로 뽑습니다.
 - 단어풀은 개수를 맞추기보다 친숙한 단어를 우선해 고릅니다. 기본값(Shift 필요
   글자 제외)의 단어풀은 약 6,500개로 단어당 약 12.7비트이며, 화면에는 실제
@@ -57,6 +58,17 @@ python3 -I tools/build_wordlist.py <krdict_json.zip> <빈도조사.zip>
 
 결과는 결정적이므로 같은 입력과 같은 `exclude.txt`에서는 항상 같은 목록이
 만들어집니다.
+
+## 링크 미리보기 이미지 다시 만들기
+
+`og.png`(1200×630)는 `tools/og.html`을 Chrome 헤드리스로 캡처한 이미지입니다.
+macOS 기준 명령은 다음과 같습니다.
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+  --screenshot="$PWD/og.png" --window-size=1200,630 --hide-scrollbars \
+  "file://$PWD/tools/og.html"
+```
 
 ## 테스트
 

@@ -1,7 +1,7 @@
 // Tests for the pure logic in index.html. Run: node tools/test.mjs
 // Extracts the inline scripts (word list, then app) and evaluates them in a
 // vm context without a DOM, so only the pure functions are exercised.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -549,9 +549,34 @@ test("exclude.txt words are absent from the embedded lists", () => {
   for (const w of ex) assert.equal(all.has(w), false, w);
 });
 test("index.html makes no network requests and avoids Math.random / storage", () => {
-  for (const re of [/fetch\(/, /XMLHttpRequest/, /Math\.random/, /localStorage/, /sessionStorage/, /document\.cookie/, /<script[^>]+src=/, /<link[^>]+href="https?:/, /<img/, /@import/, /url\(\s*['"]?https?:/]) {
+  for (const re of [/fetch\(/, /XMLHttpRequest/, /Math\.random/, /localStorage/, /sessionStorage/, /document\.cookie/, /<script[^>]+src=/, /<img/, /@import/, /url\(\s*['"]?https?:/]) {
     assert.equal(re.test(html), false, String(re));
   }
+});
+
+test("index.html has no external <link> other than rel=canonical", () => {
+  for (const tag of html.match(/<link\b[^>]*>/g) || []) {
+    if (/rel="canonical"/.test(tag)) continue;
+    assert.equal(/href="(https?:)?\/\//.test(tag), false, tag);
+  }
+});
+test("canonical, og:url and JSON-LD url agree; og:image exists", () => {
+  const URL_ = "https://limgit.github.io/passphrase/";
+  const canon = html.match(/<link rel="canonical" href="([^"]+)">/);
+  assert.ok(canon);
+  assert.equal(canon[1], URL_);
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)">/);
+  assert.ok(ogUrl);
+  assert.equal(ogUrl[1], URL_);
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ld);
+  const data = JSON.parse(ld[1]);
+  assert.equal(data["@type"], "WebApplication");
+  assert.equal(data.url, URL_);
+  const img = html.match(/<meta property="og:image" content="([^"]+)">/);
+  assert.ok(img);
+  assert.equal(img[1], URL_ + "og.png");
+  assert.ok(existsSync(join(dirname(fileURLToPath(import.meta.url)), "..", "og.png")), "og.png missing");
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);
